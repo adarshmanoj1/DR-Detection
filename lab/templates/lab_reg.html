@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Page</title>
+    <link rel="stylesheet" href="{% static 'css/lab.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>Register</h2>
+        <form action="" method="post">
+            {% csrf_token %}
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="re_password">Re-enter Password:</label>
+            <input type="password" id="re_password" name="re_password" required>
+
+            <button type="submit">Register</button>
+        </form>
+         {% if messages %}
+				{% for m in messages %}
+				<p style="color:red; text-align:center;">
+					{{m}}
+				</p>
+				{% endfor %}
+				{% endif %}
+        <div class="bottom-buttons">
+            <a href="{% url 'home' %}" class="btn">Home</a>
+            <a href="{% url 'lab_log' %}" class="btn">Sign In</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback for Prediction Result</title>
+    <link rel="stylesheet" href="{% static 'css/feedback.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Feedback for Prediction Result</h1>
+        <div class="nav-buttons">
+            <a href="{% url 'doctor_dashboard' %}" class="btn">Dashboard</a>
+            <a href="{% url 'view_patient_record' %}" class="btn">Prediction View</a>
+            <a href="{% url 'doctor_logout' %}" class="btn logout">Logout</a>
+        </div>
+        <div class="feedback-form">
+            <form method="POST">
+                {% csrf_token %}
+                <label for="username">Username:</label>
+                <input type="text" id="username" value="{{ user.first_name }}" readonly>
+                <label for="email">Email:</label>
+                <input type="email" id="email" value="{{ user.username }}" readonly>
+                <label for="prediction">Prediction Result:</label>
+                <input type="text" id="prediction" value="{{ prediction.prediction }}" readonly>
+                <label for="feedback">Feedback:</label>
+                <textarea id="feedback" name="feedback" rows="5" required></textarea>
+                <button type="submit" class="send-btn">Send</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

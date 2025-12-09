@@ -1,0 +1,34 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Generate</title>
+    <link rel="stylesheet" href="{% static 'css/lab.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>OTP Generate</h2>
+        <form action="" method="post">
+            {% csrf_token %}
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <button type="submit">Send</button>
+        </form>
+         {% if messages %}
+				{% for m in messages %}
+				<p style="color:red; text-align:center;">
+					{{m}}
+				</p>
+				{% endfor %}
+				{% endif %}
+        <div class="bottom-buttons">
+            <a href="{% url 'home' %}" class="btn">Home</a>
+            <a href="{% url 'lab_log' %}" class="btn">Sign In</a>
+        </div>
+    </div>
+</body>
+</html>

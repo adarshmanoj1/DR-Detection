@@ -1,0 +1,55 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Prediction Result</title>
+    <link rel="stylesheet" href="{% static 'css/vp.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Patient Prediction Result</h1>
+
+        <div class="nav-buttons">
+            <a href="{% url 'lab_dashboard' %}" class="btn">Dashboard</a>
+            <a href="{% url 'show_doc_feedbacks' %}" class="btn">Feedbacks</a>
+            <a href="{% url 'lab_logout' %}" class="btn logout">Logout</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Sl. No</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Prediction Result</th>
+                    <th>Image</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for image in images %}
+                    {% if image.prediction != "No DR" and image.prediction != "Not an eye scan" %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ image.user.first_name }}</td>
+                        <td>{{ image.user.username }}</td>
+                        <td>{{ image.prediction }}</td>
+                        <td>
+            <img src="{{ image.image.url }}" alt="Retina Scan" width="100" height="100">
+        </td>
+                        <td>{{ image.created_at }}</td>
+                    </tr>
+                    {% endif %}
+                {% empty %}
+                    <tr>
+                        <td colspan="8">No prediction results found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

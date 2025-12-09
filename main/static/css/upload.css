@@ -1,0 +1,99 @@
+body {
+  font-family: sans-serif;
+  background-color: #eeeeee;
+}
+
+.file-upload {
+  background-color: transparent;
+  width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+/* Add this CSS to match the design of the rest of your website */
+
+/* Form container */
+.file-upload {
+  background-color: transparent;
+  width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Change the border color to white */
+.file-upload-btn {
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+}
+
+.file-upload-btn:hover {
+  background: white;
+  color: #1FB264; /* Green text color on hover */
+}
+
+.image-upload-wrap {
+  border: 4px dashed white; /* White dashed border */
+}
+
+.image-upload-wrap:hover {
+  background-color: white; /* White background color on hover */
+  border: 4px dashed #1FB264; /* Green dashed border on hover */
+}
+
+
+.file-upload-btn:active {
+  border: 0;
+  transition: all .2s ease;
+}
+
+/* Image preview container */
+.file-upload-content {
+  display: none;
+  text-align: center;
+}
+
+
+/* Image title and remove button */
+.image-title-wrap {
+  padding: 0 15px 15px 15px;
+  color: #222; /* Dark text color */
+}
+
+.drag-text {
+  text-align: center;
+}
+
+.drag-text h3 {
+  font-weight: 100;
+  text-transform: uppercase;
+  color: #15824B; /* Green text color */
+  padding: 60px 0;
+}
+
+/* Remove button */
+.remove-image {
+  width: 200px;
+  margin: 0;
+  color: #fff;
+  background: #cd4535; /* Red color */
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  border-bottom: 4px solid #b02818;
+  transition: all .2s ease;
+  outline: none;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.remove-image:hover {
+  background: #c13b2a; /* Darker red color on hover */
+  color: #ffffff;
+  transition: all .2s ease;
+  cursor: pointer;
+}
+
+.remove-image:active {
+  border: 0;
+  transition: all .2s ease;
+}

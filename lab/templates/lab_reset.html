@@ -1,0 +1,39 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Reset</title>
+    <link rel="stylesheet" href="{% static 'css/lab.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>Password Reset</h2>
+        <form action="" method="post">
+            {% csrf_token %}
+            <label for="otp">OTP:</label>
+            <input type="text" id="otp" name="otp" required>
+
+            <label for="password">New Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="re_password">Re-enter New Password:</label>
+            <input type="password" id="re_password" name="re_password" required>
+
+            <button type="submit">Reset</button>
+        </form>
+         {% if messages %}
+				{% for m in messages %}
+				<p style="color:red; text-align:center;">
+					{{m}}
+				</p>
+				{% endfor %}
+				{% endif %}
+        <div class="bottom-buttons">
+            <a href="{% url 'home' %}" class="btn">Home</a>
+        </div>
+    </div>
+</body>
+</html>

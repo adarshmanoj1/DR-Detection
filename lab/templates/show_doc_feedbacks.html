@@ -1,0 +1,42 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedbacks</title>
+    <link rel="stylesheet" href="{% static 'css/sf.css' %}">
+</head>
+<body>
+    <h1>Feedbacks</h1>
+    <nav>
+        <a href="{% url 'lab_dashboard' %}">Dashboard</a>
+        <a href="{% url 'view_prediction' %}">Prediction</a>
+        <a href="{% url 'lab_logout' %}">Logout</a>
+    </nav>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Sl.No</th>
+                <th>User Name</th>
+                <th>User Email</th>
+                <th>Prediction</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for feedback in feedbacks %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ feedback.user.first_name }}</td>
+                <td>{{ feedback.user.username }}</td>
+                <td>{{ feedback.prediction }}</td>
+                <td>{{ feedback.feedback_text }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

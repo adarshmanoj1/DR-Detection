@@ -1,0 +1,27 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Feedback</title>
+    <link rel="stylesheet" href="{% static 'css/sf.css' %}">
+</head>
+<body>
+    <h1>Edit Feedback</h1>
+    <nav>
+        <a href="{% url 'doctor_dashboard' %}">Dashboard</a>
+        <a href="{% url 'view_patient_record' %}">Prediction</a>
+        <a href="{% url 'doctor_logout' %}">Logout</a>
+    </nav>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="feedback">Feedback:</label>
+        <textarea id="feedback" name="feedback" rows="4" cols="50">{{ feedback.feedback_text }}</textarea>
+        <br>
+        <button type="submit">Update Feedback</button>
+    </form>
+</body>
+</html>

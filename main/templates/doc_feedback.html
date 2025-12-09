@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedbacks</title>
+    <link rel="stylesheet" href="{% static 'css/df.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Feedbacks</h1>
+        <div class="nav">
+            <a href="{% url 'home' %}" class="btn">Home</a>
+            <a href="{% url 'user_logout' %}" class="btn">Logout</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sl.No</th>
+                    <th>Prediction</th>
+                    <th>Feedback</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for feedback in feedbacks %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ feedback.prediction }}</td>
+                    <td>{{ feedback.feedback_text }}</td>
+                    <td>{{ feedback.created_at }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No feedbacks available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
