@@ -37,6 +37,6 @@ Training includes:
 
 ✔️ Data augmentation
 
-Early stopping
+✔️ Early stopping
 
-Accuracy and loss tracking
+✔️ Accuracy and loss tracking
